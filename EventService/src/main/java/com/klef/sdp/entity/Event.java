@@ -1,10 +1,14 @@
 package com.klef.sdp.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "events")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Event {
 
     @Id
@@ -18,11 +22,11 @@ public class Event {
     private LocalDate eventDate;
 
     private int totalSeats;
-    
+
     private int availableSeats;
 
-    public Event() {
-    }
+    @Enumerated(EnumType.STRING)
+    private Category category;
 
     @PrePersist
     public void setDate() {
@@ -31,52 +35,12 @@ public class Event {
         }
     }
 
-    public Long getEventId() {
-        return eventId;
+    public enum Category {
+        SPORTS,
+        MOVIES,
+        CONCERTS,
+        CONFERENCES,
+        FESTIVALS,
+        OTHERS
     }
-
-    public void setEventId(Long eventId) {
-        this.eventId = eventId;
-    }
-
-    public String getEventName() {
-        return eventName;
-    }
-
-    public void setEventName(String eventName) {
-        this.eventName = eventName;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
-    }
-
-    public LocalDate getEventDate() {
-        return eventDate;
-    }
-
-    public void setEventDate(LocalDate eventDate) {
-        this.eventDate = eventDate;
-    }
-
-    public int getTotalSeats() {
-        return totalSeats;
-    }
-
-    public void setTotalSeats(int totalSeats) {
-        this.totalSeats = totalSeats;
-    }
-
-	public int getAvailableSeats() {
-		return availableSeats;
-	}
-
-	public void setAvailableSeats(int availableSeats) {
-		this.availableSeats = availableSeats;
-	}
-    
 }

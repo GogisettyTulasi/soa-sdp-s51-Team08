@@ -13,14 +13,14 @@ import com.klef.sdp.exception.ResourceNotFoundException;
 import com.klef.sdp.repository.EventRepository;
 
 @Service
-public class EventServiceImpl implements EventService
-{
+public class EventServiceImpl implements EventService {
+
     @Autowired
     private EventRepository repository;
 
     @Override
-    public EventResponse saveEvent(EventRequest request)
-    {
+    public EventResponse saveEvent(EventRequest request) {
+
         Event event = new Event();
 
         event.setEventName(request.getEventName());
@@ -28,6 +28,7 @@ public class EventServiceImpl implements EventService
         event.setEventDate(request.getEventDate());
         event.setTotalSeats(request.getTotalSeats());
         event.setAvailableSeats(request.getTotalSeats());
+        event.setCategory(request.getCategory());
 
         Event savedEvent = repository.save(event);
 
@@ -35,8 +36,8 @@ public class EventServiceImpl implements EventService
     }
 
     @Override
-    public List<EventResponse> getAllEvents()
-    {
+    public List<EventResponse> getAllEvents() {
+
         return repository.findAll()
                 .stream()
                 .map(this::mapToResponse)
@@ -44,8 +45,8 @@ public class EventServiceImpl implements EventService
     }
 
     @Override
-    public EventResponse getEventById(Long id)
-    {
+    public EventResponse getEventById(Long id) {
+
         Event event = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Event not found with id : " + id));
@@ -54,8 +55,8 @@ public class EventServiceImpl implements EventService
     }
 
     @Override
-    public EventResponse updateEvent(Long id, EventRequest request)
-    {
+    public EventResponse updateEvent(Long id, EventRequest request) {
+
         Event event = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Event not found with id : " + id));
@@ -64,6 +65,17 @@ public class EventServiceImpl implements EventService
         event.setLocation(request.getLocation());
         event.setEventDate(request.getEventDate());
         event.setTotalSeats(request.getTotalSeats());
+        event.setCategory(request.getCategory());
+
+        // Maintain correct available seats when total seats change
+        int bookedSeats = event.getTotalSeats() - event.getAvailableSeats();
+
+        if (request.getTotalSeats() < bookedSeats) {
+            throw new IllegalArgumentException(
+                    "Total seats cannot be less than already booked seats");
+        }
+
+        event.setAvailableSeats(request.getTotalSeats() - bookedSeats);
 
         Event updatedEvent = repository.save(event);
 
@@ -71,8 +83,8 @@ public class EventServiceImpl implements EventService
     }
 
     @Override
-    public void deleteEvent(Long id)
-    {
+    public void deleteEvent(Long id) {
+
         Event event = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Event not found with id : " + id));
@@ -81,14 +93,17 @@ public class EventServiceImpl implements EventService
     }
 
     @Override
-    public EventResponse bookSeats(Long id, int seats)
-    {
+    public EventResponse bookSeats(Long id, int seats) {
+
         Event event = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Event not found with id : " + id));
 
-        if (seats > event.getAvailableSeats())
-        {
+        if (seats <= 0) {
+            throw new IllegalArgumentException("Seats must be positive");
+        }
+
+        if (seats > event.getAvailableSeats()) {
             throw new IllegalArgumentException(
                     "Insufficient available seats");
         }
@@ -102,11 +117,20 @@ public class EventServiceImpl implements EventService
     }
 
     @Override
-    public EventResponse releaseSeats(Long id, int seats)
-    {
+    public EventResponse releaseSeats(Long id, int seats) {
+
         Event event = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Event not found with id : " + id));
+
+        if (seats <= 0) {
+            throw new IllegalArgumentException("Seats must be positive");
+        }
+
+        if (event.getAvailableSeats() + seats > event.getTotalSeats()) {
+            throw new IllegalArgumentException(
+                    "Released seats exceed total available capacity");
+        }
 
         event.setAvailableSeats(
                 event.getAvailableSeats() + seats);
@@ -116,8 +140,8 @@ public class EventServiceImpl implements EventService
         return mapToResponse(updatedEvent);
     }
 
-    private EventResponse mapToResponse(Event event)
-    {
+    private EventResponse mapToResponse(Event event) {
+
         return EventResponse.builder()
                 .eventId(event.getEventId())
                 .eventName(event.getEventName())
@@ -125,8 +149,7 @@ public class EventServiceImpl implements EventService
                 .eventDate(event.getEventDate())
                 .totalSeats(event.getTotalSeats())
                 .availableSeats(event.getAvailableSeats())
+                .category(event.getCategory())
                 .build();
     }
-
-	
 }
