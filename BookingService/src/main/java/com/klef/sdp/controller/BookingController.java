@@ -82,4 +82,9 @@ public class BookingController
     {
         return service.cancelBooking(id);
     }
+    
+    @PutMapping("/confirm/{id}")
+    public ResponseEntity<?> confirmBooking(@PathVariable Long id) {
+        return service.confirmBooking(id);
+    }
 }

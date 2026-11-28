@@ -22,4 +22,6 @@ public interface BookingService
     List<BookingResponse> getBookingsByUserId(Long userId);
 
     ResponseEntity<?> cancelBooking(Long id);
+    
+    ResponseEntity<?> confirmBooking(Long id);
 }
