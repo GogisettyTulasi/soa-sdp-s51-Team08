@@ -21,7 +21,7 @@ public class EventRepositoryTest {
     @Autowired
     private EventRepository repository;
 
-    // Keep your existing test methods here
+    
 
     @Test
     public void testSaveEvent() {
