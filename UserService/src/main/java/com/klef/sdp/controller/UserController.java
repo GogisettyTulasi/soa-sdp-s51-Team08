@@ -19,7 +19,7 @@ import com.klef.sdp.client.EventClient;
 import com.klef.sdp.dto.EventResponse;
 
 @RestController
-
+@CrossOrigin("*")
 @RequestMapping("/user")
 public class UserController {
 	@Autowired
