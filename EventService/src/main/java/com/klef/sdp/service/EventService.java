@@ -20,4 +20,6 @@ public interface EventService {
     EventResponse bookSeats(Long id, int seats);
 
     EventResponse releaseSeats(Long id, int seats);
+    
+    List<EventResponse> getEventsByLocation(String location);
 }

@@ -107,6 +107,7 @@ public class UserController {
     public ResponseEntity<List<EventResponse>> getAllEvents() {
         return ResponseEntity.ok(eventClient.getAllEvents());
     }
+    
 
     @GetMapping("/events/{id}")
     public ResponseEntity<EventResponse> getEventById(

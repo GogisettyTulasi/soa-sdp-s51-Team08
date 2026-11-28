@@ -152,4 +152,13 @@ public class EventServiceImpl implements EventService {
                 .category(event.getCategory())
                 .build();
     }
+    
+    @Override
+    public List<EventResponse> getEventsByLocation(String location) {
+
+        return repository.findByLocationContainingIgnoreCase(location)
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
 }

@@ -101,4 +101,12 @@ public class EventController {
     {
         return ResponseEntity.ok(service.releaseSeats(id, seats));
     }
+    
+    @GetMapping("/display/location/{location}")
+    public ResponseEntity<List<EventResponse>> getEventsByLocation(
+            @PathVariable String location) {
+
+        return ResponseEntity.ok(
+                service.getEventsByLocation(location));
+    }
 }
