@@ -177,4 +177,6 @@ public class EventServiceImpl implements EventService {
                 .category(event.getCategory())
                 .build();
     }
+    
+    
 }

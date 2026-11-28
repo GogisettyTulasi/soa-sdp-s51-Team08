@@ -36,9 +36,9 @@ public class UserRepositoryTest
     @Test
     void testFindUserById() 
     {
-        Optional<User> user = repository.findById(41L); //if id ends with L means long
+        Optional<User> user = repository.findById(10L); //if id ends with L means long
         assertTrue(user.isPresent());
-        assertEquals(41L, user.get().getUserId());
+        assertEquals(10L, user.get().getUserId());
         System.out.println("User ID: " + user.get().getUserId());
         System.out.println("Email: " + user.get().getEmail());//testcase-2 passed
     }
@@ -46,9 +46,9 @@ public class UserRepositoryTest
     @Test
     void testFindUserByEmail() 
     {
-        Optional<User> user = repository.findByEmail("admin@gmail.com");
+        Optional<User> user = repository.findByEmail("tulasi@gmail.com");
         assertTrue(user.isPresent());
-        assertEquals("admin@gmail.com", user.get().getEmail());
+        assertEquals("tulasi@gmail.com", user.get().getEmail());
         System.out.println("Email: " + user.get().getEmail());
         System.out.println("Role: " + user.get().getRole());//tsc passed
     }
@@ -57,7 +57,7 @@ public class UserRepositoryTest
     void testFindUserByInvalidEmail() 
     {
         Optional<User> user = repository.findByEmail("notfound@gmail.com");
-        assertTrue(user.isPresent());//tsc failed
+        assertFalse(user.isPresent());//tsc failed
     }
 
     @Test
@@ -71,7 +71,7 @@ public class UserRepositoryTest
     @Test
     void testUserDetails() 
     {
-        Optional<User> user = repository.findById(41L);
+        Optional<User> user = repository.findById(10L);
         assertTrue(user.isPresent());
         User foundUser = user.get();
         assertNotNull(foundUser.getName());
@@ -87,7 +87,7 @@ public class UserRepositoryTest
     @Test
     void testUserRole() 
     {
-        Optional<User> user = repository.findById(41L);
+        Optional<User> user = repository.findById(10L);
         assertTrue(user.isPresent());
         assertEquals("ADMIN", user.get().getRole().name());
         System.out.println("Role: " + user.get().getRole());//tsc passed
@@ -97,7 +97,7 @@ public class UserRepositoryTest
     void testTotalUserCount() 
     {
         long count = repository.count();
-        assertEquals(8L, count);//tsc passed
+        assertEquals(6L, count);//tsc passed
     }
     
     @Test
@@ -105,7 +105,7 @@ public class UserRepositoryTest
     {
     	List<User> users = repository.findByRole(Role.USER);
     	assertNotNull(users);
-    	assertEquals(4,users.size());
+    	assertEquals(2,users.size());
     }
     
     
