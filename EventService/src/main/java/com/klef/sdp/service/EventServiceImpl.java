@@ -1,5 +1,7 @@
+
 package com.klef.sdp.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -61,21 +63,20 @@ public class EventServiceImpl implements EventService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Event not found with id : " + id));
 
-        event.setEventName(request.getEventName());
-        event.setLocation(request.getLocation());
-        event.setEventDate(request.getEventDate());
-        event.setTotalSeats(request.getTotalSeats());
-        event.setCategory(request.getCategory());
-
-        // Maintain correct available seats when total seats change
-        int bookedSeats = event.getTotalSeats() - event.getAvailableSeats();
+        int bookedSeats = event.getTotalSeats()
+                - event.getAvailableSeats();
 
         if (request.getTotalSeats() < bookedSeats) {
             throw new IllegalArgumentException(
                     "Total seats cannot be less than already booked seats");
         }
 
+        event.setEventName(request.getEventName());
+        event.setLocation(request.getLocation());
+        event.setEventDate(request.getEventDate());
+        event.setTotalSeats(request.getTotalSeats());
         event.setAvailableSeats(request.getTotalSeats() - bookedSeats);
+        event.setCategory(request.getCategory());
 
         Event updatedEvent = repository.save(event);
 
@@ -140,6 +141,30 @@ public class EventServiceImpl implements EventService {
         return mapToResponse(updatedEvent);
     }
 
+    @Override
+    public List<EventResponse> getEventsByLocation(String location) {
+
+        return repository.findByLocationContainingIgnoreCase(location)
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<EventResponse> getEventsByDatePeriod(
+            LocalDate startDate, LocalDate endDate) {
+
+        if (startDate.isAfter(endDate)) {
+            throw new IllegalArgumentException(
+                    "Start date cannot be after end date");
+        }
+
+        return repository.findByEventDateBetween(startDate, endDate)
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
     private EventResponse mapToResponse(Event event) {
 
         return EventResponse.builder()
@@ -151,14 +176,5 @@ public class EventServiceImpl implements EventService {
                 .availableSeats(event.getAvailableSeats())
                 .category(event.getCategory())
                 .build();
-    }
-    
-    @Override
-    public List<EventResponse> getEventsByLocation(String location) {
-
-        return repository.findByLocationContainingIgnoreCase(location)
-                .stream()
-                .map(this::mapToResponse)
-                .collect(Collectors.toList());
     }
 }

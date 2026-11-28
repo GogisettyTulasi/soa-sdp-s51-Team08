@@ -1,5 +1,6 @@
 package com.klef.sdp.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.klef.sdp.dto.EventRequest;
@@ -22,4 +23,7 @@ public interface EventService {
     EventResponse releaseSeats(Long id, int seats);
     
     List<EventResponse> getEventsByLocation(String location);
+    
+    List<EventResponse> getEventsByDatePeriod(
+            LocalDate startDate, LocalDate endDate);
 }

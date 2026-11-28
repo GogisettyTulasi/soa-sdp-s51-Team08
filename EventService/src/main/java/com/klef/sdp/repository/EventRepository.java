@@ -1,5 +1,6 @@
 package com.klef.sdp.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,4 +12,9 @@ import com.klef.sdp.entity.Event;
 public interface EventRepository extends JpaRepository<Event, Long> {
 
     List<Event> findByLocationContainingIgnoreCase(String location);
+    
+    List<Event> findByEventDateBetween(
+    	    LocalDate startDate,
+    	    LocalDate endDate
+    	);
 }

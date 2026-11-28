@@ -1,6 +1,8 @@
 package com.klef.sdp.controller;
 
 import java.util.List;
+import java.time.LocalDate;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -108,5 +110,14 @@ public class EventController {
 
         return ResponseEntity.ok(
                 service.getEventsByLocation(location));
+    }
+    
+    @GetMapping("/display/period")
+    public ResponseEntity<List<EventResponse>> getEventsByDatePeriod(
+            @RequestParam LocalDate startDate,
+            @RequestParam LocalDate endDate) {
+
+        return ResponseEntity.ok(
+                service.getEventsByDatePeriod(startDate, endDate));
     }
 }
