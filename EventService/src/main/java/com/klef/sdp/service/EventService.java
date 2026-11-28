@@ -26,4 +26,5 @@ public interface EventService {
     
     List<EventResponse> getEventsByDatePeriod(
             LocalDate startDate, LocalDate endDate);
+    List<EventResponse> getUpcomingEvents();
 }

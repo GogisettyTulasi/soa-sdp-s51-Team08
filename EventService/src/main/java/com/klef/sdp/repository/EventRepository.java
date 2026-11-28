@@ -17,4 +17,6 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     	    LocalDate startDate,
     	    LocalDate endDate
     	);
+    
+    List<Event> findByEventDateGreaterThanEqual(LocalDate date);
 }

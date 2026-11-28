@@ -120,4 +120,9 @@ public class EventController {
         return ResponseEntity.ok(
                 service.getEventsByDatePeriod(startDate, endDate));
     }
+    
+    @GetMapping("/upcoming")
+    public ResponseEntity<List<EventResponse>> getUpcomingEvents() {
+        return ResponseEntity.ok(service.getUpcomingEvents());
+    }
 }

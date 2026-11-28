@@ -178,5 +178,13 @@ public class EventServiceImpl implements EventService {
                 .build();
     }
     
+    @Override
+    public List<EventResponse> getUpcomingEvents() {
+
+        return repository.findByEventDateGreaterThanEqual(LocalDate.now())
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
     
 }
