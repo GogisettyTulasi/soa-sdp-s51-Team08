@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.klef.sdp.dto.EventRequest;
 import com.klef.sdp.dto.EventResponse;
 import com.klef.sdp.service.EventService;
+import com.klef.sdp.entity.Event;
 
 import jakarta.validation.Valid;
 
@@ -124,5 +125,14 @@ public class EventController {
     @GetMapping("/upcoming")
     public ResponseEntity<List<EventResponse>> getUpcomingEvents() {
         return ResponseEntity.ok(service.getUpcomingEvents());
+    }
+    
+    @GetMapping("/display/category/{category}")
+    public ResponseEntity<List<EventResponse>> getEventsByCategory(
+            @PathVariable Event.Category category) {
+
+        return ResponseEntity.ok(
+                service.getEventsByCategory(category)
+        );
     }
 }

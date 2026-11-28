@@ -187,4 +187,13 @@ public class EventServiceImpl implements EventService {
                 .collect(Collectors.toList());
     }
     
+    @Override
+    public List<EventResponse> getEventsByCategory(Event.Category category) {
+
+        return repository.findByCategory(category)
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+    
 }

@@ -19,4 +19,6 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     	);
     
     List<Event> findByEventDateGreaterThanEqual(LocalDate date);
+    
+    List<Event> findByCategory(Event.Category category);
 }
