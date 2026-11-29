@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: exam123
+      POSTGRES_PASSWORD: docker
       POSTGRES_DB: userdb
     ports:
       - "5432:5432"
